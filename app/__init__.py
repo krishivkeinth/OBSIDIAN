@@ -26,6 +26,9 @@ def create_app():
     from app.dashboard import dashboard
     app.register_blueprint(dashboard)
 
+    from app.access_explorer import access_explorer
+    app.register_blueprint(access_explorer)
+
     login_manager.login_view = "auth.login"
 
     @login_manager.user_loader

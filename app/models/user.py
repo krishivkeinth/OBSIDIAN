@@ -31,8 +31,15 @@ class User(UserMixin, db.Model):
     )
 
     last_login = db.Column(db.DateTime)
-    created_at = db.Column(db.DateTime)
-    updated_at = db.Column(db.DateTime)
+    created_at = db.Column(
+        db.DateTime,
+        server_default=db.func.current_timestamp()
+    )
+    updated_at = db.Column(
+        db.DateTime,
+        server_default=db.func.current_timestamp(),
+        server_onupdate=db.FetchedValue()
+    )
 
     def get_id(self):
         return str(self.user_id)

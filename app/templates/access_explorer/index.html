@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OBSIDIAN | Access Explorer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+        .access-inventory {
+            margin-top: 30px;
+            padding: 28px;
+            background: #172033;
+            border: 1px solid #263449;
+            border-radius: 12px;
+        }
+
+        .access-inventory h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .access-inventory .account-details {
+            display: block;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #263449;
+            border-radius: 9px;
+        }
+
+        .access-table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .access-table th {
+            background: #111827;
+            color: #38bdf8;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            padding: 18px 16px;
+            white-space: nowrap;
+        }
+
+        .access-table td {
+            padding: 19px 16px;
+            border-top: 1px solid #263449;
+            color: #cbd5e1;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .access-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .access-table tbody tr:hover {
+            background: #1e293b;
+        }
+
+        .access-table td:first-child {
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .permission-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            padding: 35px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .inventory-notice {
+            margin-top: 22px;
+            padding: 18px 20px;
+            background: #111827;
+            border: 1px solid #263449;
+            border-left: 3px solid #38bdf8;
+            border-radius: 8px;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .inventory-notice strong {
+            color: #38bdf8;
+        }
+
+        @media (max-width: 768px) {
+            .access-inventory {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>OBSIDIAN</h2>
+            <p>Control. Monitor. Protect.</p>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="{{ url_for('dashboard.index') }}"
+               class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('access_explorer.index') }}"
+               class="nav-link active">
+                Access Explorer
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>OBSIDIAN v1.0</p>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Access Explorer</h1>
+                <p>Database access visibility and permission monitoring</p>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Access Visibility</h2>
+            <p>
+                Explore database assets, associated accounts,
+                assigned permissions, and access expiry information.
+            </p>
+        </section>
+
+        <section class="access-inventory">
+
+            <h2>Database Access Inventory</h2>
+
+            <p class="section-subtitle">
+                Overview of registered database accounts and their permissions.
+            </p>
+
+            {% if records %}
+
+            <div class="account-details">
+                <div class="table-container">
+
+                    <table class="access-table">
+
+                        <thead>
+                            <tr>
+                                <th>Database Asset</th>
+                                <th>Database</th>
+                                <th>Account</th>
+                                <th>Account Type</th>
+                                <th>Account Status</th>
+                                <th>Permission</th>
+                                <th>Permission Status</th>
+                                <th>Granted At</th>
+                                <th>Expires At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for account, asset, permission in records %}
+
+                            <tr>
+
+                                <td>{{ asset.asset_name }}</td>
+                                <td>{{ asset.database_name }}</td>
+                                <td>{{ account.account_name }}</td>
+                                <td>{{ account.account_type }}</td>
+
+                                <td>
+                                    <span class="status-badge">
+                                        {{ account.account_status }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if permission %}
+                                    <span class="permission-badge">
+                                        {{ permission.permission_type }}
+                                    </span>
+                                    {% else %}
+                                    No permission
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if permission %}
+                                    {{ permission.permission_status }}
+                                    {% else %}
+                                    N/A
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {{ permission.granted_at if permission else 'N/A' }}
+                                </td>
+
+                                <td>
+                                    {{ permission.expires_at if permission and permission.expires_at else 'No expiry' }}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                No database access records found.
+            </div>
+
+            {% endif %}
+
+            <div class="inventory-notice">
+                <strong>Inventory Notice</strong><br>
+                The information displayed represents permissions recorded
+                in the OBSIDIAN inventory. It does not independently verify
+                live permissions on the target database.
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
