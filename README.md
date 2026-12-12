@@ -62,48 +62,23 @@ OBSIDIAN aims to provide visibility and governance over database access through 
 
 
 
-## Project Structure
-
-
-
-```text
-
 OBSIDIAN/
-
-â”œâ”€â”€ app/
-
-â”‚   â”œâ”€â”€ auth/
-
-â”‚   â”œâ”€â”€ dashboard/
-
-â”‚   â”œâ”€â”€ models/
-
-â”‚   â”œâ”€â”€ services/
-
-â”‚   â”œâ”€â”€ static/
-
-â”‚   â””â”€â”€ templates/
-
-â”œâ”€â”€ database/
-
-â”‚   â””â”€â”€ SQL schema and setup scripts
-
-â”œâ”€â”€ documentation/
-
-â”œâ”€â”€ tests/
-
-â”œâ”€â”€ config.py
-
-â”œâ”€â”€ requirements.txt
-
-â”œâ”€â”€ run.py
-
-â”œâ”€â”€ project\_structure.txt
-
-â””â”€â”€ README.md
-
-```
-
+├── app/
+│   ├── access_explorer/
+│   ├── auth/
+│   ├── dashboard/
+│   ├── models/
+│   ├── services/
+│   ├── static/
+│   └── templates/
+├── database/
+├── documentation/
+├── screenshots/
+├── tests/
+├── config.py
+├── requirements.txt
+├── run.py
+└── README.md
 
 
 ## Database Modules
@@ -148,18 +123,22 @@ The database schema includes:
 
 ## Current Implementation Status
 
+OBSIDIAN is an academic Database Access Governance prototype.
 
+The current implementation includes:
 
-OBSIDIAN is a work-in-progress academic prototype.
+- Flask application setup.
+- User authentication and logout.
+- Password verification and active-account validation.
+- Dashboard displaying database statistics.
+- Recent activity display using audit logs.
+- Access Explorer displaying database assets, accounts, and permission inventory.
+- MySQL database integration.
+- SQLAlchemy models aligned with the database schema.
 
+Some governance workflows, including access approvals, automated expiry, risk detection, and access reviews, are not yet fully implemented.
 
-
-The current implementation includes the initial Flask application, authentication, dashboard, database schema, and platform role-permission structure.
-
-
-
-Additional governance workflows and demonstration features are under development.
-
+**Important:** Access Explorer displays records stored in the OBSIDIAN inventory database. It does not independently verify or modify live permissions on external target databases.
 
 
 ## Setup Instructions
@@ -250,7 +229,14 @@ python run.py
 
 ```
 
+## Screenshots
 
+Screenshots of the working application are available in the `screenshots/` directory.
+
+- `login.png` – Application login page.
+- `dashboard.png` – Main dashboard.
+- `access-explorer.png` – Database access inventory.
+- `database-tables.png` – MySQL database tables.
 
 ## Security Considerations
 
