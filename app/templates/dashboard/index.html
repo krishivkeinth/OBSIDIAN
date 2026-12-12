@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OBSIDIAN | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>OBSIDIAN</h2>
+                <p>Control. Monitor. Protect.</p>
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-navigation">
+
+                <a href="#" class="nav-link active">
+                    Dashboard
+                </a>
+
+                <a href="#" class="nav-link">
+                    User Management
+                </a>
+
+                <a href="#" class="nav-link">
+                    Role Management
+                </a>
+
+                <a href="#" class="nav-link">
+                    Database Assets
+                </a>
+
+                <a href="#" class="nav-link">
+                    Access Requests
+                </a>
+
+                <a href="#" class="nav-link">
+                    Approvals
+                </a>
+
+                <a href="#" class="nav-link">
+                    Risk Findings
+                </a>
+
+                <a href="#" class="nav-link">
+                    Audit Logs
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+
+                <p>OBSIDIAN v1.0</p>
+
+                <a href="{{ url_for('auth.logout') }}">
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Database Access Governance Overview</p>
+                </div>
+
+                <div class="user-profile">
+
+                    <span>
+                        {{ user.first_name }} {{ user.last_name or '' }}
+                    </span>
+
+                    <span class="status-indicator"></span>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <h2>
+                    Welcome, {{ user.first_name }}!
+                </h2>
+
+                <p>
+                    Here's what's happening across your database environment.
+                </p>
+
+            </section>
+
+
+            <!-- OVERVIEW CARDS -->
+            <section class="overview-section">
+
+                <!-- TOTAL USERS -->
+                <div class="overview-card">
+
+                    <p>Total Users</p>
+
+                    <h2>{{ total_users }}</h2>
+
+                    <span>Registered Accounts</span>
+
+                </div>
+
+
+                <!-- DATABASE ASSETS -->
+                <div class="overview-card">
+
+                    <p>Database Assets</p>
+
+                    <h2>{{ total_assets }}</h2>
+
+                    <span>Managed Assets</span>
+
+                </div>
+
+
+                <!-- PENDING REQUESTS -->
+                <div class="overview-card">
+                    <p>Pending Requests</p>
+                    <h2>{{ pending_requests }}</h2>
+                    <span>Awaiting Approval</span>
+                </div>
+
+                <!-- RISK FINDINGS -->
+                <div class="overview-card">
+                    <p>Risk Findings</p>
+                    <h2>{{ risk_findings }}</h2>
+                    <span>Open Security Findings</span>
+                </div>
+
+            </section>
+
+            <!-- RECENT ACTIVITY SECTION -->
+
+<section class="account-section">
+
+    <h2>Recent Activity</h2>
+
+    <div class="account-details">
+
+        {% if recent_activities %}
+
+            {% for activity in recent_activities %}
+
+                <div class="activity-item">
+
+                    <h3>{{ activity.action_type }}</h3>
+
+                    <p>{{ activity.action_description }}</p>
+
+                    <p>
+                        <strong>Entity:</strong>
+                        {{ activity.entity_type or 'N/A' }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ activity.action_status }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ activity.created_at }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No recent activities found.</p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+            <!-- ACCOUNT INFORMATION -->
+            <section class="account-section">
+
+                <h2>Account Information</h2>
+
+                <div class="account-details">
+
+                    <p>
+                        <strong>Username:</strong>
+                        {{ user.username }}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        {{ user.email }}
+                    </p>
+
+                    <p>
+                        <strong>Department ID:</strong>
+                        {{ user.department_id }}
+                    </p>
+
+                    <p>
+                        <strong>Account Status:</strong>
+                        {{ user.account_status }}
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
